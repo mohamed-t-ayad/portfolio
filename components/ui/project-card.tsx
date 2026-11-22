@@ -14,7 +14,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   showUrl = false,
 }) => {
   return (
-    <div className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-4">
+    <div className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 h-full flex flex-col">
       
       {/* Logo / Preview */}
       <div
@@ -48,7 +48,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-8">
+      <div className="p-8 flex flex-1 flex-col">
         <div className="flex items-start justify-between mb-3">
           <h3 className="text-2xl font-bold text-gray-900">
             {project.title}
@@ -77,7 +77,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mt-auto">
           {project.technologies.slice(0, 5).map((tech, index) => (
             <span
               key={index}

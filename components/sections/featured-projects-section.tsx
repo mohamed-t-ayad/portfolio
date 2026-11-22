@@ -12,7 +12,7 @@ export const FeaturedProjectsSection: React.FC = () => {
     <Section id="projects" className="bg-gray-50">
       <SectionHeader tag="My Work" title="Featured Projects" />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
+      <div className="grid md:grid-cols-2 lg:grid-cols-2 auto-rows-fr gap-8 mb-12">
         {featuredProjects.map((project) => (
           <ProjectCard key={project.id} project={project}  />
         ))}

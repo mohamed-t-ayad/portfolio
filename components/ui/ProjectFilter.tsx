@@ -60,7 +60,7 @@ export const ProjectFilter: React.FC<ProjectFilterProps> = ({ projects }) => {
           value={category}
           className="animate-in fade-in-50 duration-500"
         >
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-8">
             {filterProjects(category).map((project) => (
               <div
                 key={project.id}
