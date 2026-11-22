@@ -83,7 +83,7 @@ export const Testimonials: React.FC = () => {
               transform
               transition-transform
               duration-700
-              ease-[cubic-bezier(0.22,1,0.36,1)]
+              ease-smooth
               translate-x-[calc(var(--slide)*-100%)]
               lg:translate-x-[calc(var(--slide)*-50%)]
             "
