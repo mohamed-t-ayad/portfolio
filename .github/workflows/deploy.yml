@@ -11,8 +11,8 @@ jobs:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262 # v1.0.3
         with:
-          host: 185.166.39.5
-          username: root
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           timeout: 60s
           command_timeout: 15m
@@ -24,13 +24,13 @@ jobs:
             git fetch origin
             git reset --hard origin/main
 
-            echo "── Rebuilding Docker image ──"
+            echo "── Rebuilding Docker image (old container keeps serving) ──"
             cd /docker/ayad-portfolio
-            docker compose down
-            docker compose build --no-cache
+            docker compose build --no-cache --pull
 
-            echo "── Starting container ──"
+            echo "── Swapping to new container ──"
             docker compose up -d
+            docker image prune -f
 
             echo "── Verifying ──"
             sleep 10
