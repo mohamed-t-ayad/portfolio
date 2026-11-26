@@ -94,7 +94,7 @@ export const projects: Project[] = [
     category: "Next.js , E-commerce",
     gradient: "linear-gradient(135deg, #fff1f5 0%, #f9c2d1 100%)",
     logo: "images/projects/bruma-logo.png",
-    url: "https://bruma.ayad.cloud/",
+    url: "https://bruma.mohamedayad.com/",
     featured: true,
   },
   {
